@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lead Console · CAWL</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="gate" class="gate">
+  <form id="gate-form" class="gate-card">
+    <div class="gate-logo">
+      <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="6" fill="#0b2545"/><path d="M7 25.5C11.5 16.5 28.5 16.5 33 25.5" stroke="#c2923c" stroke-width="2" stroke-linecap="round"/><path d="M7 25.5h26" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </div>
+    <h1>Business Lead Console</h1>
+    <p>China–Australia Workforce Link · authorised staff only</p>
+    <label for="token">Access token</label>
+    <input id="token" type="password" autocomplete="off" placeholder="Paste admin token">
+    <button type="submit">Open console</button>
+    <div id="gate-error" class="gate-error"></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>Business Lead Console</strong>
+      <span>China–Australia Workforce Link</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="refresh" class="btn">Refresh</button>
+      <button id="export" class="btn">Export CSV</button>
+      <button id="logout" class="btn btn-ghost">Sign out</button>
+    </div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="filters">
+    <input id="f-q" type="search" placeholder="Search company, contact, email, trades…">
+    <select id="f-status"><option value="">All statuses</option></select>
+    <select id="f-type"><option value="">All types</option><option value="employer">Employer</option><option value="partner">Partnership</option></select>
+    <select id="f-industry"><option value="">All industries</option></select>
+    <select id="f-city"><option value="">All cities</option></select>
+    <select id="f-workers"><option value="">All worker bands</option></select>
+    <select id="f-source"><option value="">All sources</option></select>
+    <button id="f-clear" class="btn btn-ghost">Clear</button>
+  </section>
+
+  <section class="table-wrap">
+    <div id="empty" class="empty" hidden>No leads match the current filters.</div>
+    <table id="table">
+      <thead>
+        <tr>
+          <th>Lead ID</th><th>Submitted</th><th>Type</th><th>Company</th><th>Contact</th>
+          <th>City</th><th>Industry</th><th>Trades</th><th>Workers</th><th>Source</th><th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </section>
+
+  <aside id="drawer" class="drawer" hidden>
+    <div class="drawer-head">
+      <div>
+        <h2 id="d-title">Lead</h2>
+        <p id="d-sub"></p>
+      </div>
+      <button id="d-close" class="btn btn-ghost">Close</button>
+    </div>
+    <div id="d-body" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <label>Status
+        <select id="d-status"></select>
+      </label>
+      <label>Verification
+        <select id="d-verification">
+          <option>Unverified</option><option>Website checked</option><option>Email verified</option><option>ABN checked</option><option>Rejected</option>
+        </select>
+      </label>
+      <label>Follow-up date
+        <input id="d-followup" type="date">
+      </label>
+      <label class="full">Admin notes
+        <textarea id="d-notes" rows="5"></textarea>
+      </label>
+      <div class="drawer-actions">
+        <button id="d-save" class="btn btn-primary">Save changes</button>
+        <span id="d-msg" class="d-msg"></span>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
